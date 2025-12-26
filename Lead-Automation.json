@@ -1,0 +1,151 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "96cf3558-a947-4bb8-b2c1-ab5ef7b4f3bb",
+      "name": "Telegram Trigger",
+      "webhookId": "563faabc-5db3-4097-8650-c91b7c1b63b8",
+      "credentials": {
+        "telegramApi": {
+          "id": "RroroRNs4mGQCB3n",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ddfa4c17-597d-4c5b-8755-03097e8501a5",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "/start",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "3f31c71d-1dbc-4f36-bfe2-b6ba585002e4",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "/help",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b2ade512-b72a-4609-8e2a-e5cce565d15a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "Hello 👋 Main simple Telegram bot hoon.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        -80
+      ],
+      "id": "bdc759ff-660f-4bf6-b4f1-64c73f308b2e",
+      "name": "Send a text message",
+      "webhookId": "5ff5f17b-8c30-4aa1-977e-c554f9432e1d",
+      "credentials": {
+        "telegramApi": {
+          "id": "RroroRNs4mGQCB3n",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "🤖 I didn’t understand that. Type /help to see available commands.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        96
+      ],
+      "id": "eaa7fc4e-f706-4b6d-933b-02d9fffdef31",
+      "name": "Send a text message1",
+      "webhookId": "3dbc6751-044e-4110-9798-e139a1518f78",
+      "credentials": {
+        "telegramApi": {
+          "id": "RroroRNs4mGQCB3n",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7a05d9001a527db46e21f0a3aad3de6c732e4c803558948b3db331c1e8cb9224"
+  }
+}
